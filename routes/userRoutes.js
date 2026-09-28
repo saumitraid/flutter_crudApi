@@ -10,9 +10,23 @@ router.post("/users", async (req, res) => {
 });
 
 // READ
-router.get("/users", async (req, res) => {
-  const users = await User.find();
-  res.json(users);
+// router.get("/users", async (req, res) => {
+//   const users = await User.find();
+//   res.json(users);
+// });
+
+app.router("/users", async (req, res) => {
+    try {
+        await connectDB();
+        const users = await User.find();
+        res.json(users);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: "Database error",
+            error: error.message,
+        });
+    }
 });
 
 // UPDATE
