@@ -11,6 +11,9 @@ const mongoURI=process.env.MONGODB_URL;
 
 mongoose.connect(mongoURI).then(()=>console.log("Connected to MongoDB"))
 .catch((err)=>console.log("MongoDB connection Error",err));
+app.get("/", (req,res)=>{
+  res.send("Hi I am wworking");
+});
 
 app.use("/api", require("./routes/userRoutes"));
 
